@@ -1,0 +1,8 @@
+[package]
+name = "port-kit-build"
+version = "0.1.0"
+edition = "2024"
+description = "The Windows resources of Nyaldee's game ports: icon, manifest, version"
+license = "GPL-3.0-only"
+repository = "https://github.com/Nyaldee/port-kit"
+publish = false

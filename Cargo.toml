@@ -1,0 +1,28 @@
+[package]
+name = "port-kit"
+version = "0.1.0"
+edition = "2024"
+description = "What Nyaldee's game ports share: gamepads, fullscreen, sound output, finding the original game, error messages, test screenshots"
+license = "GPL-3.0-only"
+repository = "https://github.com/Nyaldee/port-kit"
+publish = false
+
+[dependencies]
+# La fenêtre des portages (voir src/window.rs).
+miniquad = "0.4"
+# La sortie du son, sur un fil prioritaire (voir src/audio.rs).
+cpal = { version = "0.18", features = ["realtime"] }
+# Le décodage des sons (voir src/audio.rs).
+symphonia = { version = "0.6", default-features = false, optional = true }
+# Deflate des captures PNG (voir src/png.rs).
+miniz_oxide = "0.9"
+
+[build-dependencies]
+# L'icône, le manifeste et les propriétés des exécutables Windows.
+port-kit-build = { path = "build" }
+
+[features]
+# Le décodage Ogg Vorbis, pour les jeux qui en ont.
+vorbis = ["dep:symphonia", "symphonia/ogg", "symphonia/vorbis"]
+# Le décodage MP3.
+mp3 = ["dep:symphonia", "symphonia/mp3"]
